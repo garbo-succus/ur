@@ -189,7 +189,7 @@ class DieGeometryTest(unittest.TestCase):
         checked_dice = []
         def check_sizes(pieces):
             for piece in pieces:
-                if piece.get('src') == entry['src']:
+                if piece.get('src') == './' + entry['src']:
                     checked_dice.append(piece)
                     self.assertEqual(len(piece['size']), 3)
                     self.assertIn(piece['rotation'], [face['rotation'] for face in entry['faces']])
@@ -294,9 +294,9 @@ class DieGeometryTest(unittest.TestCase):
         with zipfile.ZipFile(ROOT/'dist/mod.zip') as archive:
             release=json.loads(archive.read('release.json'))
             self.assertEqual(release['@patchwork'], {'type': 'probability-release'})
-            self.assertEqual(release['version'], 1)
-            self.assertEqual(release['game']['@patchwork'], {'type': 'probability'})
-            self.assertEqual(release['game']['formatVersion'], 0)
+            self.assertEqual(release['version'], 2)
+            self.assertEqual(release['game']['@patchwork'], {'type': 'probability0'})
+            self.assertNotIn('formatVersion', release['game'])
             self.assertNotIn('@probability', release)
             self.assertNotIn('@probability', release['game'])
             self.assertEqual(archive.read('release.json'),(ROOT/'release.json').read_bytes())

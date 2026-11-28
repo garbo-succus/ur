@@ -13,15 +13,14 @@ if (
     or not isinstance(game, dict)
     or manifest.get('@patchwork') != {'type': 'probability-release'}
     or type(manifest.get('version')) is not int
-    or manifest.get('version') != 1
-    or game.get('@patchwork') != {'type': 'probability'}
-    or type(game.get('formatVersion')) is not int
-    or game.get('formatVersion') != 0
+    or manifest.get('version') != 2
+    or game.get('@patchwork') != {'type': 'probability0'}
+    or 'formatVersion' in game
     or '@probability' in manifest
     or '@probability' in game
 ):
     raise ValueError(
-        'release.json must use the current Play release v1 / game format v0 '
+        'release.json must use the current Play release v2 / probability0 '
         'markers, without legacy @probability schema declarations.'
     )
 for item in manifest['files']:

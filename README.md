@@ -22,8 +22,8 @@ The current Play setup is in `release.json`. Models use metre dimensions and eve
 
 Run `npm run build` to package the current working tree into `dist/mod.zip`. This includes uncommitted edits. Load that ZIP with Play → File → Load game, or open this folder through a template URL.
 
-The manifest uses Play release version 1 (`@patchwork.type: probability-release`)
-and game format version 0 (`@patchwork.type: probability`, `formatVersion: 0`).
+The manifest uses Play release version 2 (`@patchwork.type: probability-release`)
+and game type `probability0` with package-relative model references.
 Schema definitions remain in Play; do not copy legacy `@probability` schema
 hashes or definitions into the release. The build checks these format markers
 before packaging, then refreshes file sizes and checksums.

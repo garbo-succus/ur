@@ -208,7 +208,7 @@ release = json.loads(release_path.read_text())
 
 def resize(pieces):
     for piece in pieces:
-        if piece.get('src') == 'pieces/ur-dice.gltf':
+        if piece.get('src') == './pieces/ur-dice.gltf':
             piece['size'] = size
         resize(piece.get('children', []))
 

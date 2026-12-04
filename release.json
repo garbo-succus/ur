@@ -152,7 +152,10 @@
                                   0.020000000298023228,
                                   0.019345028400421148
                                 ],
-                                "src": "./pieces/gem.glb"
+                                "src": "./pieces/gem.glb",
+                                "tags": {
+                                  "script:white6": true
+                                }
                               }
                             ],
                             "position": [
@@ -170,7 +173,10 @@
                               0.020000000298023228,
                               0.019345028400421148
                             ],
-                            "src": "./pieces/gem.glb"
+                            "src": "./pieces/gem.glb",
+                            "tags": {
+                              "script:white5": true
+                            }
                           }
                         ],
                         "position": [
@@ -188,7 +194,10 @@
                           0.020000000298023228,
                           0.019345028400421148
                         ],
-                        "src": "./pieces/gem.glb"
+                        "src": "./pieces/gem.glb",
+                        "tags": {
+                          "script:white4": true
+                        }
                       }
                     ],
                     "position": [
@@ -206,7 +215,10 @@
                       0.020000000298023228,
                       0.019345028400421148
                     ],
-                    "src": "./pieces/gem.glb"
+                    "src": "./pieces/gem.glb",
+                    "tags": {
+                      "script:white3": true
+                    }
                   }
                 ],
                 "position": [
@@ -224,7 +236,10 @@
                   0.020000000298023228,
                   0.019345028400421148
                 ],
-                "src": "./pieces/gem.glb"
+                "src": "./pieces/gem.glb",
+                "tags": {
+                  "script:white2": true
+                }
               }
             ],
             "position": [
@@ -242,7 +257,10 @@
               0.020000000298023228,
               0.019345028400421148
             ],
-            "src": "./pieces/gem.glb"
+            "src": "./pieces/gem.glb",
+            "tags": {
+              "script:white1": true
+            }
           }
         ],
         "position": [
@@ -260,7 +278,10 @@
           0.020000000298023228,
           0.019345028400421148
         ],
-        "src": "./pieces/gem.glb"
+        "src": "./pieces/gem.glb",
+        "tags": {
+          "script:white0": true
+        }
       },
       {
         "children": [
@@ -292,7 +313,10 @@
                                   0.019345028400421148
                                 ],
                                 "src": "./pieces/gem.glb",
-                                "tint": "#143393"
+                                "tint": "#143393",
+                                "tags": {
+                                  "script:blue6": true
+                                }
                               }
                             ],
                             "position": [
@@ -311,7 +335,10 @@
                               0.019345028400421148
                             ],
                             "src": "./pieces/gem.glb",
-                            "tint": "#143393"
+                            "tint": "#143393",
+                            "tags": {
+                              "script:blue5": true
+                            }
                           }
                         ],
                         "position": [
@@ -330,7 +357,10 @@
                           0.019345028400421148
                         ],
                         "src": "./pieces/gem.glb",
-                        "tint": "#143393"
+                        "tint": "#143393",
+                        "tags": {
+                          "script:blue4": true
+                        }
                       }
                     ],
                     "position": [
@@ -349,7 +379,10 @@
                       0.019345028400421148
                     ],
                     "src": "./pieces/gem.glb",
-                    "tint": "#143393"
+                    "tint": "#143393",
+                    "tags": {
+                      "script:blue3": true
+                    }
                   }
                 ],
                 "position": [
@@ -368,7 +401,10 @@
                   0.019345028400421148
                 ],
                 "src": "./pieces/gem.glb",
-                "tint": "#143393"
+                "tint": "#143393",
+                "tags": {
+                  "script:blue2": true
+                }
               }
             ],
             "position": [
@@ -387,7 +423,10 @@
               0.019345028400421148
             ],
             "src": "./pieces/gem.glb",
-            "tint": "#143393"
+            "tint": "#143393",
+            "tags": {
+              "script:blue1": true
+            }
           }
         ],
         "position": [
@@ -406,7 +445,10 @@
           0.019345028400421148
         ],
         "src": "./pieces/gem.glb",
-        "tint": "#143393"
+        "tint": "#143393",
+        "tags": {
+          "script:blue0": true
+        }
       }
     ],
     "title": "The Royal Game of Ur"

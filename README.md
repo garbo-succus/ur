@@ -14,6 +14,8 @@ RELEASED UNDER [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/dee
 
 ## How to play
 
+Each player has seven gems, white or blue. The first player to move all seven gems along the track and off the board wins.
+
 [![Tom Scott vs Irving Finkel: The Royal Game of Ur](https://img.youtube.com/vi/WZskjLq040I/maxresdefault.jpg)Tom Scott vs Irving Finkel: The Royal Game of Ur](https://youtu.be/WZskjLq040I)
 
 ## Editing and building

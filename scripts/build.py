@@ -2,6 +2,7 @@
 from pathlib import Path
 import hashlib
 import json
+import subprocess
 import zipfile
 
 root = Path(__file__).resolve().parent.parent
@@ -30,9 +31,26 @@ for item in manifest['files']:
 manifest_path.write_text(json.dumps(manifest, indent=2) + '\n')
 output = root / 'dist' / 'mod.zip'
 output.parent.mkdir(exist_ok=True)
-paths = ['package.json', 'release.json', 'catalog.json'] + [item['path'] for item in manifest['files']]
+subprocess.run(['node', 'scripts/plugin.mjs'], cwd=root, check=True)
+entry = 'index.html'
+html = (output.parent / entry).read_bytes()
+manifest['plugin'] = {'entry': entry}
+package = json.loads((root / 'package.json').read_text())
+package.pop('devDependencies', None)
+package.pop('scripts', None)
+package.pop('packageManager', None)
+paths = ['catalog.json'] + [item['path'] for item in manifest['files']]
 paths += [name for name in ['README.md', 'LICENSE.md'] if (root / name).is_file()]
+manifest['files'].append({
+    'path': entry,
+    'mediaType': 'text/html',
+    'bytes': len(html),
+    'sha256': hashlib.sha256(html).hexdigest(),
+})
 with zipfile.ZipFile(output, 'w', zipfile.ZIP_DEFLATED) as archive:
+    archive.writestr('package.json', json.dumps(package, indent=2) + '\n')
+    archive.writestr('release.json', json.dumps(manifest, indent=2) + '\n')
+    archive.writestr(entry, html)
     for name in sorted(set(paths)):
         archive.write(root / name, name)
 print(output)

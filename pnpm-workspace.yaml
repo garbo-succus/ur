@@ -1,0 +1,6 @@
+overrides:
+  '@automerge/automerge-repo-subduction>@automerge/subduction': '-'
+  '@automerge/automerge-repo-subduction-network-websocket>@automerge/subduction': '-'
+
+allowBuilds:
+  cbor-extract: false

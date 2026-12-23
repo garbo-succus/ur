@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Ur practice</title>
+  </head>
+  <body>
+    <div id="root" class="game-script-panel"></div>
+    <script type="module">
+      const bytes = Uint8Array.from(atob('<!-- bundle -->'), c => c.charCodeAt(0));
+      const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+      const js = await new Response(stream).arrayBuffer();
+      const url = URL.createObjectURL(new Blob([js], { type: 'text/javascript' }));
+      try {
+        await import(url);
+      } finally {
+        URL.revokeObjectURL(url);
+      }
+    </script>
+  </body>
+</html>

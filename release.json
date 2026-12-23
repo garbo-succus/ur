@@ -20,6 +20,12 @@
       "mediaType": "model/gltf+json",
       "bytes": 18069,
       "sha256": "84e8b4534bbb7b875e3df7a6a8584a232c8e90587a0b9b5db75ad7eb6b592b35"
+    },
+    {
+      "path": "LICENSE.md",
+      "mediaType": "text/markdown",
+      "bytes": 184,
+      "sha256": "2e50d4ec6e6eb785d57c78792e09f63b1349e73e615891c23e4d7f0d7d11e3e0"
     }
   ],
   "game": {
@@ -28,7 +34,169 @@
     },
     "children": [
       {
-        "children": [],
+        "children": [
+          {
+            "children": [],
+            "position": [
+              -0.15,
+              null,
+              -0.07500000000000001
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "size": [
+              0.02,
+              0.020000000298023228,
+              0.019345028400421148
+            ],
+            "src": "./pieces/gem.glb",
+            "tint": "#143393",
+            "tags": {
+              "script:blue0": true
+            }
+          },
+          {
+            "children": [],
+            "position": [
+              -0.15,
+              null,
+              -0.04000000000000001
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "size": [
+              0.02,
+              0.020000000298023228,
+              0.019345028400421148
+            ],
+            "src": "./pieces/gem.glb",
+            "tint": "#143393",
+            "tags": {
+              "script:blue1": true
+            }
+          },
+          {
+            "children": [],
+            "position": [
+              -0.15,
+              null,
+              -0.0050000000000000044
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "size": [
+              0.02,
+              0.020000000298023228,
+              0.019345028400421148
+            ],
+            "src": "./pieces/gem.glb",
+            "tint": "#143393",
+            "tags": {
+              "script:blue2": true
+            }
+          },
+          {
+            "children": [],
+            "position": [
+              -0.15,
+              null,
+              0.03
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "size": [
+              0.02,
+              0.020000000298023228,
+              0.019345028400421148
+            ],
+            "src": "./pieces/gem.glb",
+            "tint": "#143393",
+            "tags": {
+              "script:blue3": true
+            }
+          },
+          {
+            "children": [],
+            "position": [
+              -0.15,
+              null,
+              0.065
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "size": [
+              0.02,
+              0.020000000298023228,
+              0.019345028400421148
+            ],
+            "src": "./pieces/gem.glb",
+            "tint": "#143393",
+            "tags": {
+              "script:blue4": true
+            }
+          },
+          {
+            "children": [],
+            "position": [
+              -0.15,
+              null,
+              0.1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "size": [
+              0.02,
+              0.020000000298023228,
+              0.019345028400421148
+            ],
+            "src": "./pieces/gem.glb",
+            "tint": "#143393",
+            "tags": {
+              "script:blue5": true
+            }
+          },
+          {
+            "children": [],
+            "position": [
+              -0.15,
+              null,
+              0.135
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "size": [
+              0.02,
+              0.020000000298023228,
+              0.019345028400421148
+            ],
+            "src": "./pieces/gem.glb",
+            "tint": "#143393",
+            "tags": {
+              "script:blue6": true
+            }
+          }
+        ],
         "fixed": true,
         "position": [
           0,
@@ -45,7 +213,10 @@
           0.035728145794446164,
           0.18000000488762033
         ],
-        "src": "./pieces/UR_Board.glb"
+        "src": "./pieces/UR_Board.glb",
+        "tags": {
+          "script:board": true
+        }
       },
       {
         "children": [],
@@ -64,7 +235,10 @@
           0.02160000038146973,
           0.022741917133331298
         ],
-        "src": "./pieces/ur-dice.gltf"
+        "src": "./pieces/ur-dice.gltf",
+        "tags": {
+          "script:die0": true
+        }
       },
       {
         "children": [],
@@ -83,7 +257,10 @@
           0.02160000038146973,
           0.022741917133331298
         ],
-        "src": "./pieces/ur-dice.gltf"
+        "src": "./pieces/ur-dice.gltf",
+        "tags": {
+          "script:die1": true
+        }
       },
       {
         "children": [],
@@ -102,7 +279,10 @@
           0.02160000038146973,
           0.022741917133331298
         ],
-        "src": "./pieces/ur-dice.gltf"
+        "src": "./pieces/ur-dice.gltf",
+        "tags": {
+          "script:die2": true
+        }
       },
       {
         "children": [],
@@ -121,152 +301,17 @@
           0.02160000038146973,
           0.022741917133331298
         ],
-        "src": "./pieces/ur-dice.gltf"
+        "src": "./pieces/ur-dice.gltf",
+        "tags": {
+          "script:die3": true
+        }
       },
       {
-        "children": [
-          {
-            "children": [
-              {
-                "children": [
-                  {
-                    "children": [
-                      {
-                        "children": [
-                          {
-                            "children": [
-                              {
-                                "children": [],
-                                "position": [
-                                  0,
-                                  null,
-                                  0
-                                ],
-                                "rotation": [
-                                  0,
-                                  0,
-                                  0
-                                ],
-                                "size": [
-                                  0.02,
-                                  0.020000000298023228,
-                                  0.019345028400421148
-                                ],
-                                "src": "./pieces/gem.glb",
-                                "tags": {
-                                  "script:white6": true
-                                }
-                              }
-                            ],
-                            "position": [
-                              0,
-                              null,
-                              0
-                            ],
-                            "rotation": [
-                              0,
-                              0,
-                              0
-                            ],
-                            "size": [
-                              0.02,
-                              0.020000000298023228,
-                              0.019345028400421148
-                            ],
-                            "src": "./pieces/gem.glb",
-                            "tags": {
-                              "script:white5": true
-                            }
-                          }
-                        ],
-                        "position": [
-                          0,
-                          null,
-                          0
-                        ],
-                        "rotation": [
-                          0,
-                          0,
-                          0
-                        ],
-                        "size": [
-                          0.02,
-                          0.020000000298023228,
-                          0.019345028400421148
-                        ],
-                        "src": "./pieces/gem.glb",
-                        "tags": {
-                          "script:white4": true
-                        }
-                      }
-                    ],
-                    "position": [
-                      0,
-                      null,
-                      0
-                    ],
-                    "rotation": [
-                      0,
-                      0,
-                      0
-                    ],
-                    "size": [
-                      0.02,
-                      0.020000000298023228,
-                      0.019345028400421148
-                    ],
-                    "src": "./pieces/gem.glb",
-                    "tags": {
-                      "script:white3": true
-                    }
-                  }
-                ],
-                "position": [
-                  0,
-                  null,
-                  0
-                ],
-                "rotation": [
-                  0,
-                  0,
-                  0
-                ],
-                "size": [
-                  0.02,
-                  0.020000000298023228,
-                  0.019345028400421148
-                ],
-                "src": "./pieces/gem.glb",
-                "tags": {
-                  "script:white2": true
-                }
-              }
-            ],
-            "position": [
-              0,
-              null,
-              0
-            ],
-            "rotation": [
-              0,
-              0,
-              0
-            ],
-            "size": [
-              0.02,
-              0.020000000298023228,
-              0.019345028400421148
-            ],
-            "src": "./pieces/gem.glb",
-            "tags": {
-              "script:white1": true
-            }
-          }
-        ],
+        "children": [],
         "position": [
           0.15,
           null,
-          0
+          -0.10500000000000001
         ],
         "rotation": [
           0,
@@ -284,155 +329,11 @@
         }
       },
       {
-        "children": [
-          {
-            "children": [
-              {
-                "children": [
-                  {
-                    "children": [
-                      {
-                        "children": [
-                          {
-                            "children": [
-                              {
-                                "children": [],
-                                "position": [
-                                  0,
-                                  null,
-                                  0
-                                ],
-                                "rotation": [
-                                  0,
-                                  0,
-                                  0
-                                ],
-                                "size": [
-                                  0.02,
-                                  0.020000000298023228,
-                                  0.019345028400421148
-                                ],
-                                "src": "./pieces/gem.glb",
-                                "tint": "#143393",
-                                "tags": {
-                                  "script:blue6": true
-                                }
-                              }
-                            ],
-                            "position": [
-                              0,
-                              null,
-                              0
-                            ],
-                            "rotation": [
-                              0,
-                              0,
-                              0
-                            ],
-                            "size": [
-                              0.02,
-                              0.020000000298023228,
-                              0.019345028400421148
-                            ],
-                            "src": "./pieces/gem.glb",
-                            "tint": "#143393",
-                            "tags": {
-                              "script:blue5": true
-                            }
-                          }
-                        ],
-                        "position": [
-                          0,
-                          null,
-                          0
-                        ],
-                        "rotation": [
-                          0,
-                          0,
-                          0
-                        ],
-                        "size": [
-                          0.02,
-                          0.020000000298023228,
-                          0.019345028400421148
-                        ],
-                        "src": "./pieces/gem.glb",
-                        "tint": "#143393",
-                        "tags": {
-                          "script:blue4": true
-                        }
-                      }
-                    ],
-                    "position": [
-                      0,
-                      null,
-                      0
-                    ],
-                    "rotation": [
-                      0,
-                      0,
-                      0
-                    ],
-                    "size": [
-                      0.02,
-                      0.020000000298023228,
-                      0.019345028400421148
-                    ],
-                    "src": "./pieces/gem.glb",
-                    "tint": "#143393",
-                    "tags": {
-                      "script:blue3": true
-                    }
-                  }
-                ],
-                "position": [
-                  0,
-                  null,
-                  0
-                ],
-                "rotation": [
-                  0,
-                  0,
-                  0
-                ],
-                "size": [
-                  0.02,
-                  0.020000000298023228,
-                  0.019345028400421148
-                ],
-                "src": "./pieces/gem.glb",
-                "tint": "#143393",
-                "tags": {
-                  "script:blue2": true
-                }
-              }
-            ],
-            "position": [
-              0,
-              null,
-              0
-            ],
-            "rotation": [
-              0,
-              0,
-              0
-            ],
-            "size": [
-              0.02,
-              0.020000000298023228,
-              0.019345028400421148
-            ],
-            "src": "./pieces/gem.glb",
-            "tint": "#143393",
-            "tags": {
-              "script:blue1": true
-            }
-          }
-        ],
+        "children": [],
         "position": [
-          -0.15,
+          0.15,
           null,
-          0
+          -0.07
         ],
         "rotation": [
           0,
@@ -445,9 +346,118 @@
           0.019345028400421148
         ],
         "src": "./pieces/gem.glb",
-        "tint": "#143393",
         "tags": {
-          "script:blue0": true
+          "script:white1": true
+        }
+      },
+      {
+        "children": [],
+        "position": [
+          0.15,
+          null,
+          -0.035
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "size": [
+          0.02,
+          0.020000000298023228,
+          0.019345028400421148
+        ],
+        "src": "./pieces/gem.glb",
+        "tags": {
+          "script:white2": true
+        }
+      },
+      {
+        "children": [],
+        "position": [
+          0.15,
+          null,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "size": [
+          0.02,
+          0.020000000298023228,
+          0.019345028400421148
+        ],
+        "src": "./pieces/gem.glb",
+        "tags": {
+          "script:white3": true
+        }
+      },
+      {
+        "children": [],
+        "position": [
+          0.15,
+          null,
+          0.035
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "size": [
+          0.02,
+          0.020000000298023228,
+          0.019345028400421148
+        ],
+        "src": "./pieces/gem.glb",
+        "tags": {
+          "script:white4": true
+        }
+      },
+      {
+        "children": [],
+        "position": [
+          0.15,
+          null,
+          0.07
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "size": [
+          0.02,
+          0.020000000298023228,
+          0.019345028400421148
+        ],
+        "src": "./pieces/gem.glb",
+        "tags": {
+          "script:white5": true
+        }
+      },
+      {
+        "children": [],
+        "position": [
+          0.15,
+          null,
+          0.10500000000000001
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "size": [
+          0.02,
+          0.020000000298023228,
+          0.019345028400421148
+        ],
+        "src": "./pieces/gem.glb",
+        "tags": {
+          "script:white6": true
         }
       }
     ],

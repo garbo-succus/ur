@@ -292,18 +292,28 @@ class DieGeometryTest(unittest.TestCase):
     def test_packaged_zip_matches_current_models_and_manifest(self):
         import hashlib, zipfile
         with zipfile.ZipFile(ROOT/'dist/mod.zip') as archive:
-            release=json.loads(archive.read('release.json'))
+            package = json.loads(archive.read('package.json'))
+            self.assertEqual(package['main'], 'release.json')
+            for key in ('scripts', 'devDependencies', 'packageManager'):
+                self.assertNotIn(key, package)
+            release = json.loads(archive.read(package['main']))
             self.assertEqual(release['@patchwork'], {'type': 'probability-release'})
             self.assertEqual(release['version'], 2)
             self.assertEqual(release['game']['@patchwork'], {'type': 'probability0'})
             self.assertNotIn('formatVersion', release['game'])
             self.assertNotIn('@probability', release)
             self.assertNotIn('@probability', release['game'])
-            self.assertEqual(archive.read('release.json'),(ROOT/'release.json').read_bytes())
+            source = json.loads((ROOT/'release.json').read_text())
+            self.assertEqual(release['plugin'], {'entry': 'index.html'})
+            self.assertEqual(release['game'], source['game'])
+            self.assertEqual(release['files'][:-1], source['files'])
+            self.assertEqual(release['files'][-1]['path'], 'index.html')
+            self.assertNotIn(b'<!-- bundle -->', archive.read('index.html'))
             self.assertEqual(archive.read('catalog.json'),(ROOT/'catalog.json').read_bytes())
             for item in release['files']:
                 data=archive.read(item['path'])
-                self.assertEqual(data,(ROOT/item['path']).read_bytes())
+                base = ROOT/'dist' if item['path'] == 'index.html' else ROOT
+                self.assertEqual(data,(base/item['path']).read_bytes())
                 self.assertEqual(len(data),item['bytes'])
                 self.assertEqual(hashlib.sha256(data).hexdigest(),item['sha256'])
 

@@ -1,0 +1,10 @@
+{
+  "extends": "../probability/tsconfig.base.json",
+  "compilerOptions": {
+    "types": ["vite/client"],
+    "strict": true,
+    "allowImportingTsExtensions": true
+  },
+  "include": ["plugin"],
+  "exclude": ["plugin/*.test.ts"]
+}

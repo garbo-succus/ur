@@ -1,0 +1,41 @@
+body {
+  margin: 0;
+}
+.game-script-panel {
+  height: 100dvh;
+  color-scheme: dark;
+  background: Canvas;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  overflow: auto;
+  color: CanvasText;
+  font: 14px / 1.4 monospace;
+  padding: 0.75rem;
+}
+.game-script-panel p {
+  white-space: pre-line;
+  margin: 0 0 0.5rem;
+}
+.game-script-panel button {
+  margin: 0 0.5rem 0.4rem 0;
+}
+.game-script-panel [role='log'] {
+  min-height: 0;
+  flex: 1;
+  overflow-y: auto;
+}
+
+.game-script-panel label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+.game-script-panel button,
+.game-script-panel select {
+  font: inherit;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}

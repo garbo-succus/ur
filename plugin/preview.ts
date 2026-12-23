@@ -27,10 +27,11 @@ export function previewFrames(moves: Move[], selected: string): Frame[] {
   const path = primary.path ?? [[primary.x, primary.z]];
   const frames: Frame[] = [start];
   for (const [index, [x, z]] of path.entries()) {
+    const last = index === path.length - 1;
     frames.push({
       ...start,
-      moves: [{ ...primary, x, z }],
-      hold: index === path.length - 1 ? 1500 : 500,
+      moves: [{ ...primary, x, z, parent: last ? primary.parent : 'board' }],
+      hold: last ? 1500 : 500,
     });
   }
   if (moves.length > 1) {

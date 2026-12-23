@@ -86,11 +86,10 @@ function resetBoard(pieces: Piece[]) {
     const [x, z] = die
       ? [(Number(p.id.slice(3)) - 1.5) * 0.05, -0.29]
       : home(p.id);
-    const parent = p.id.startsWith('blue') ? 'board' : null;
     if (
       Math.abs(p.x - x) < 1e-8 &&
       Math.abs(p.z - z) < 1e-8 &&
-      (p.parent ?? null) === parent &&
+      p.parent === null &&
       !p.locked &&
       p.rotation.every((n) => n === 0)
     )
@@ -100,7 +99,7 @@ function resetBoard(pieces: Piece[]) {
       id: p.id,
       x,
       z,
-      parent,
+      parent: null,
       rotation: [0, 0, 0],
       ...(p.locked ? { locked: false } : {}),
     });
@@ -241,7 +240,7 @@ export function practice(input: UrInput): Result<GameState> {
     for (const id of reserves) delete track[id];
     const setAside = reserves.map((id) => {
       const [x, z] = home(id);
-      return { id, x, z, parent: team(id) === 'blue' ? 'board' : null };
+      return { id, x, z, parent: null };
     });
     return {
       ...commit({ ...state, track, reserves, reservesRemoved: true }),
@@ -393,7 +392,7 @@ export function practice(input: UrInput): Result<GameState> {
       return show(color + ' is bringing in a gem.', 'stage');
     return {
       ...commit({ ...state, selected: id }, [
-        { id, x: entryX, z: entryZ, parent: 'board' },
+        { id, x: entryX, z: entryZ, parent: null },
       ]),
       preview: color + ' is bringing in a gem.',
       selected: id,
@@ -412,12 +411,7 @@ export function practice(input: UrInput): Result<GameState> {
       id,
       x,
       z,
-      parent:
-        team(id) === 'blue' ||
-        (n > 0 && n < 15) ||
-        gems.find((p) => p.id === id)?.parent === 'board'
-          ? 'board'
-          : null,
+      parent: n > 0 && n < 15 ? 'board' : null,
     });
   }
   // The player has already moved their gem. Normalize its placement only

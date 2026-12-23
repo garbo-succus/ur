@@ -43,6 +43,9 @@ function stagedBoard(state: typeof initial, board = pieces) {
 }
 function removeReserves(state: typeof initial) {
   const removal = call(state, 'remove reserves');
+  expect(
+    removal.setAside.every((m: { parent: string | null }) => m.parent === null),
+  ).toBe(true);
   const ids = removal.setAside.map((p: { id: string }) => p.id);
   return {
     state: removal.state,
@@ -363,6 +366,7 @@ describe('Ur companion', () => {
     const board = stagedBoard(state);
     expect(call(state).automatic).toBe('stage');
     const entryPreview = call(state, 'stage');
+    expect(entryPreview.moves[0].parent).toBeNull();
     expect(entryPreview.preview).toBe('Blue is bringing in a gem.');
     expect(entryPreview.selected).toBe(entryPreview.moves[0].id);
     const result = call(state, 'move', board);
@@ -370,6 +374,7 @@ describe('Ur companion', () => {
     expect(result.preview).toBe('Blue is moving 3 spaces.');
     expect(result.selected).toBe(result.moves[0].id);
     const entry = result.moves[0];
+    expect(entry.parent).toBe('board');
     const zero = board.find((p) => p.id === entry.id)!;
     expect(zero.x).toBe(entry.path[0][0]);
     expect(entry.path[0][1] - zero.z).toBeCloseTo(0.06);
@@ -654,6 +659,7 @@ it('resets a full stack from the top without dropping a support first', () => {
   while (result.moves && steps++ < board.length) {
     expect(result.moves).toHaveLength(1);
     const move = result.moves[0];
+    expect(move.parent).toBeNull();
     expect(board.some((p) => p.parent === move.id)).toBe(false);
     Object.assign(
       board.find((p) => p.id === move.id)!,
@@ -663,4 +669,47 @@ it('resets a full stack from the top without dropping a support first', () => {
   }
   expect(steps).toBe(18);
   expect(result.state).toBeNull();
+});
+
+it('starts every gem on the table and resets stale board attachments', () => {
+  const gems = pieces.filter((p) => /^(blue|white)/.test(p.id));
+  expect(gems).toHaveLength(14);
+  expect(gems.every((p) => p.parent === null)).toBe(true);
+  const stale = pieces.map((p) =>
+    p.id === 'blue0' ? { ...p, parent: 'board' } : p,
+  );
+  expect(call(null, 'Reset', stale).moves).toMatchObject([
+    { id: 'blue0', parent: null },
+  ]);
+});
+
+it('returns a captured gem to the table', () => {
+  const state = {
+    ...initial,
+    roll: 1,
+    track: { ...initial.track, blue0: 4, white0: 5 },
+  };
+  const board = pieces.map((p) =>
+    p.id === 'blue0' || p.id === 'white0'
+      ? { ...p, x: p.id === 'blue0' ? -0.06 : 0, z: 0.21, parent: 'board' }
+      : p,
+  );
+  expect(call(state, 'move', board).moves).toMatchObject([
+    { id: 'blue0', parent: 'board' },
+    { id: 'white0', parent: null },
+  ]);
+});
+
+it('places the bot’s finishing gem on the table', () => {
+  const state = {
+    ...initial,
+    roll: 1,
+    track: { ...initial.track, blue0: 14 },
+  };
+  const board = pieces.map((p) =>
+    p.id === 'blue0' ? { ...p, x: -0.06, z: -0.15, parent: 'board' } : p,
+  );
+  expect(call(state, 'move', board).moves).toMatchObject([
+    { id: 'blue0', x: -0.2, parent: null },
+  ]);
 });

@@ -46,3 +46,23 @@ it('holds entry and dice previews before applying either change', () => {
   expect(roll?.rotations).toEqual(dice);
   expect(roll?.hold).toBeGreaterThanOrEqual(1000);
 });
+
+it('keeps the runner on the board until the exit step', () => {
+  const frames = previewFrames(
+    [
+      {
+        ...gem,
+        parent: null,
+        path: [
+          [-0.06, -0.09],
+          [-0.2, 0],
+        ],
+      },
+    ],
+    gem.id,
+  );
+  expect(frames.slice(1).map((f) => f.moves[0].parent)).toEqual([
+    'board',
+    null,
+  ]);
+});

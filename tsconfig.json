@@ -1,10 +1,21 @@
 {
-  "extends": "../probability/tsconfig.base.json",
   "compilerOptions": {
-    "types": ["vite/client"],
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "jsx": "react-jsx",
+    "skipLibCheck": true,
+    "noEmit": true,
+    "resolveJsonModule": true,
     "strict": true,
-    "allowImportingTsExtensions": true
+    "types": [
+      "vite/client"
+    ]
   },
-  "include": ["plugin"],
-  "exclude": ["plugin/*.test.ts"]
+  "include": [
+    "plugin"
+  ],
+  "exclude": [
+    "plugin/*.test.ts"
+  ]
 }

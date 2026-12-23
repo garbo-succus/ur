@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import type { Action, Show } from './sdk/evaluate';
+import type { Action, Show } from './evaluate';
 
 export const options = {
   Players: { 'Player vs Bot': 1, 'Player vs Player': 2, 'Bot vs Bot': 0 },

@@ -1,3 +1,4 @@
+import type { Project as Folder } from '@probability-nz/sdk';
 import { type Doc, getConflicts } from '@automerge/automerge';
 
 export interface Turn {
@@ -8,8 +9,7 @@ export interface Turn {
   reserveRecord?: string;
   log?: Uint8Array;
 }
-export type Project = {
-  docs: { name: string; url: string }[];
+export type Project = Folder & {
   plugin?: Record<string, Turn>;
 };
 

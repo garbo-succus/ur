@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { pendingBoard, validMoveTargets } from './sdk/pending';
+import { pendingBoard, validMoveTargets } from './pending';
 
 it('distinguishes previews, applied moves and concurrent board edits', () => {
   const start = { id: 'die', parent: null, x: 0, z: 0, rotation: [0, 0, 0] };

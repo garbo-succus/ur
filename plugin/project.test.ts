@@ -1,17 +1,21 @@
+import { Euler, Quaternion, Vector3 } from 'three';
+import { snapshot, type Angles as Radians3 } from './board';
+import { urGame } from './fixture';
 import { gameOptions } from './store';
 import catalog from '../catalog.json';
-import {
-  rotateInWorld,
-  rotationsEquivalent,
-} from '@probability-nz/play/src/model/rotation';
-import type { Radians3 } from '@probability-nz/game-schema';
 import { phaseOf, practice, describeTurn } from './rules';
-import { parsePublishedRelease } from '@probability-nz/play/src/release/published-format';
-import release from '../release.json';
-import { from } from '@probability-nz/play/src/model/test-game';
-import { snapshot } from './sdk/board';
 
 import { describe, expect, it } from 'vitest';
+
+const orientation = (r: Radians3) =>
+  new Quaternion().setFromEuler(new Euler(...r));
+function turned(r: Radians3): Radians3 {
+  const yaw = new Quaternion().setFromAxisAngle(new Vector3(0, 1, 0), 0.7);
+  const { x, y, z } = new Euler().setFromQuaternion(
+    yaw.multiply(orientation(r)),
+  );
+  return [x, y, z];
+}
 
 const step = (args: Partial<Parameters<typeof practice>[0]>) =>
   practice({
@@ -23,9 +27,10 @@ const step = (args: Partial<Parameters<typeof practice>[0]>) =>
     rolls: [0, 0, 0, 0],
     ...args,
   });
-const pieces = snapshot(from({ ...parsePublishedRelease(release).game })).map(
-  (p) => ({ ...p, orientationId: 'before' }),
-);
+const pieces = snapshot(urGame()).map((p) => ({
+  ...p,
+  orientationId: 'before',
+}));
 const initial = step({ action: 'Start', pieces, state: null }).state;
 const call = (state: typeof initial, action?: string, board = pieces) =>
   step({ state, action, pieces: board });
@@ -248,7 +253,9 @@ describe('Ur companion', () => {
       p.id.startsWith('die') ? { ...p, orientationId: 'again' } : p,
     );
     const missing = rerolled.filter((p) => p.id !== 'blue0');
-    expect(call(state, 'move', missing).text).toBe('Return the missing pieces.');
+    expect(call(state, 'move', missing).text).toBe(
+      'Return the missing pieces.',
+    );
     const restored = rerolled.map((p) =>
       p.id === 'white0' ? { ...p, x: 0.06, z: 0.09 } : p,
     );
@@ -519,7 +526,7 @@ it('scores the catalog faces after a table-axis turn and rolls only missing dice
       ? {
           ...p,
           orientationId: 'after',
-          rotation: rotateInWorld(rotations[Number(p.id.at(-1))]!, 'y', 0.7),
+          rotation: turned(rotations[Number(p.id.at(-1))]!),
         }
       : p,
   );
@@ -541,11 +548,10 @@ it('scores the catalog faces after a table-axis turn and rolls only missing dice
     });
     expect(rolled.moves.map((m: { id: string }) => m.id)).toEqual(['die3']);
     expect(
-      rotationsEquivalent(
-        rolled.moves[0].rotation,
-        rotateInWorld(rotation, 'y', 0.7),
+      orientation(rolled.moves[0].rotation).angleTo(
+        orientation(turned(rotation)),
       ),
-    ).toBe(true);
+    ).toBeLessThan(1e-6);
     expect(rolled.state.roll).toBe(1 + Number(faces[i]!.name));
   }
 });

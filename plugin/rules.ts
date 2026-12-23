@@ -1,5 +1,5 @@
-import { diceFaces } from './sdk/dice';
-import type { Move, Result, Input } from './sdk/evaluate';
+import { diceFaces } from './dice';
+import { type Move, type Result, type Input } from './evaluate';
 import catalog from '../catalog.json';
 type Side = 'blue' | 'white';
 type Track = Record<string, number>;

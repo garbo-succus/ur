@@ -309,6 +309,8 @@ class DieGeometryTest(unittest.TestCase):
             self.assertEqual(release['files'][:-1], source['files'])
             self.assertEqual(release['files'][-1]['path'], 'index.html')
             self.assertNotIn(b'<!-- bundle -->', archive.read('index.html'))
+            for name in ('LICENSE', 'NOTICE.md'):
+                self.assertEqual(archive.read('sdk/' + name), (ROOT/'node_modules/@probability-nz/sdk'/name).read_bytes())
             self.assertEqual(archive.read('catalog.json'),(ROOT/'catalog.json').read_bytes())
             for item in release['files']:
                 data=archive.read(item['path'])

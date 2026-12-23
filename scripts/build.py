@@ -51,6 +51,8 @@ with zipfile.ZipFile(output, 'w', zipfile.ZIP_DEFLATED) as archive:
     archive.writestr('package.json', json.dumps(package, indent=2) + '\n')
     archive.writestr('release.json', json.dumps(manifest, indent=2) + '\n')
     archive.writestr(entry, html)
+    for name in ('LICENSE', 'NOTICE.md'):
+        archive.write(root / 'node_modules/@probability-nz/sdk' / name, 'sdk/' + name)
     for name in sorted(set(paths)):
         archive.write(root / name, name)
 print(output)

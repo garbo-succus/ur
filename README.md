@@ -35,17 +35,17 @@ the ZIP to start a fresh table.
 
 The current Play setup is in `release.json`. Models use metre dimensions and every piece has an explicit `size`; resting heights and stacks are resolved by Play.
 
-Build with Node 22.19+, pnpm and Python 3. Ur links to Play's model,
-presence and game schema source in a sibling `../probability` checkout.
-Run `pnpm install` there first. The build works with Probability commit
-`558fc121`. Playing with the plugin requires a version of Play with plugin support.
+Use Node 24.18, pnpm 12.29 and Python 3. Check out the
+[tested SDK revision](https://github.com/probability-nz/sdk/tree/47e451eb06d505d99d22ee5164839bcb41c065ff) alongside Ur as
+`../sdk`. Ur only needs the SDK source. You can skip installing dependencies
+in the SDK and build without a Probability checkout.
 
 Run `pnpm install --frozen-lockfile` here, then `pnpm build` to package the game.
 `pnpm test` runs the plugin tests, rebuilds the ZIP and checks its contents.
-The build bundles
-`plugin/main.ts` into a self-contained `index.html` and adds its digest and
-`plugin.entry` to the ZIP's release manifest. The source manifest remains
-playable without the plugin.
+Ur’s Vite build bundles `plugin/main.ts` into a self-contained `index.html`.
+Ur's packaging script adds its digest and `plugin.entry` to the ZIP's release
+manifest and includes the SDK license and credits under `sdk/`.
+The source manifest remains playable without the plugin.
 
 Load `dist/mod.zip` in Play, then enable **Settings → Plugins 🧪** at a
 synced table. The plugin connects to the same relay as the table. Players
@@ -76,12 +76,12 @@ actions. Each player has a separate store.
 
 `plugin/rules.ts` derives the current phase from the saved turn and evaluates
 actions against a board snapshot. It receives human dice randomness as input.
-`plugin/practice.ts` connects the rules and the local UI to `runTable`.
+`plugin/practice.ts` connects the rules and the local UI to the shared documents.
 
-The experimental helpers in `plugin/sdk/` stay in this repository. They
-handle tagged pieces, dice, board edits, previews, presence and synchronization.
-They have no dependency on Ur, React or Zustand. Play provides only the
-document and sync URLs.
+The Probability SDK parses Play's URL fragment. Ur's `plugin/connect.ts`
+opens the project and game documents over Automerge and Subduction. This plugin handles tagged pieces, dice, board edits,
+previews and presence. It uses Automerge directly to read and update the
+documents.
 
 The project stores the turn and the last 100 log lines together under
 `plugin.ur`. Logs advance after pending moves settle. Older games resume
@@ -89,4 +89,6 @@ with an empty log. The visible companion gets first chance to run automatic
 actions. Other clients can take over after 300 ms. Board edits remain
 replayable because disconnected clients can each believe they are leading.
 
-Run `pnpm typecheck` to check the plugin source.
+Run `pnpm typecheck` to check the plugin source. Run
+`pnpm exec playwright install chromium-headless-shell` and `pnpm test:e2e`
+to check two tabs against a local relay.

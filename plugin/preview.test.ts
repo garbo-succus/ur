@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
-import { previewFrames } from './sdk/preview';
-import type { Move } from './sdk/evaluate';
+import { previewFrames } from './preview';
+import type { Move } from './evaluate';
 
 const gem: Move = { id: 'blue0', x: 0, z: 2, parent: 'board' };
 it('holds the landing, then both capture intents before dropping', () => {

@@ -1,6 +1,6 @@
 import { change, clone, from, merge, save, load } from '@automerge/automerge';
 import { expect, it } from 'vitest';
-import { type Project, turns, readLog } from './sdk/turns';
+import { type Project, turns, readLog } from './turns';
 
 const { currentTurn, updateTurn } = turns<string | null>('ur', (_, next) =>
   next ? [next] : [],

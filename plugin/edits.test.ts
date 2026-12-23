@@ -1,28 +1,21 @@
-import { snapshot } from './sdk/board';
-import { pendingBoard } from './sdk/pending';
-import release from '../release.json';
 import {
+  change,
   clone,
-  from,
   getHeads,
   merge,
-  change,
-} from '@probability-nz/play/src/model/test-game';
-import { parsePublishedRelease } from '@probability-nz/play/src/release/published-format';
+  ImmutableString,
+} from '@automerge/automerge';
+import { snapshot, publicScriptPieces } from './board';
+import { pendingBoard } from './pending';
+import { moveEdit, reserveEdit } from './edits';
+import { urGame } from './fixture';
 import { expect, it } from 'vitest';
-import { moveEdit, reserveEdit } from './sdk/edits';
-import { flattenPieces } from '@probability-nz/play/src/model/scene';
-import type { MutableGameDocument } from '@probability-nz/play/src/model/document';
-
-const ur = parsePublishedRelease(release).game;
 
 it('removes the spare gems and restores exactly one copy across peers', async () => {
-  const game = from({ ...ur });
+  const game = urGame();
   // An extra script tag is not a second addressable piece.
   const aliased = change(clone(game), (d) => {
-    const die = (d as MutableGameDocument).children.find(
-      (p) => p.tags?.['script:die0'],
-    )!;
+    const die = Object.values(d.pieces).find((p) => p.tags?.['script:die0'])!;
     die.tags = { ...die.tags, 'script:die0alias': true };
   });
   await expect(
@@ -41,36 +34,34 @@ it('removes the spare gems and restores exactly one copy across peers', async ()
       false,
     ),
   ).rejects.toThrow('Piece cannot be set aside.');
-  const pieces = flattenPieces(game);
+  const pieces = snapshot(game);
   const moves = snapshot(game)
     .filter((p) => /^(blue|white)[3-6]$/.test(p.id))
     .map(({ id, x, z, parent }) => ({ id, x, z, parent }));
   expect(moves).toHaveLength(8);
   const record = { revision: 2, heads: getHeads(game), moves };
   const a = await reserveEdit(game, record, false);
-  expect(flattenPieces(a)).toHaveLength(pieces.length - 8);
+  expect(snapshot(a)).toHaveLength(pieces.length - 8);
   const b = change(clone(a), (d) => {
-    (d as MutableGameDocument).children[0]!.tint = '#112233ff';
+    d.pieces.p0.tint = new ImmutableString('#112233ff');
   });
   const restored = await reserveEdit(a, record, true);
   const replay = await reserveEdit(b, record, true);
   expect(getHeads(replay)).toEqual(getHeads(restored));
   const joined = merge(b, restored);
-  expect(joined.children[0]!.tint).toBe('#112233ff');
-  const restoredPieces = flattenPieces(joined);
+  expect(String(joined.pieces.p0.tint)).toBe('#112233ff');
+  const restoredPieces = snapshot(joined);
   expect(restoredPieces).toHaveLength(pieces.length);
   for (const move of moves) {
-    const matches = restoredPieces.filter(
-      (p) => p.piece.tags?.['script:' + move.id],
-    );
+    const matches = restoredPieces.filter((p) => p.id === move.id);
     expect(matches).toHaveLength(1);
-    expect(matches[0]?.worldPosition[0]).toBeCloseTo(move.x);
-    expect(matches[0]?.worldPosition[2]).toBeCloseTo(move.z);
+    expect(matches[0]?.x).toBeCloseTo(move.x);
+    expect(matches[0]?.z).toBeCloseTo(move.z);
   }
 });
 
 it('counts a shared roll once when two tabs finish the preview together', async () => {
-  const game = from({ ...ur });
+  const game = urGame();
   const moves = snapshot(game)
     .filter((p) => p.id.startsWith('die'))
     .map(({ id, x, z, parent }) => ({
@@ -93,7 +84,7 @@ it('counts a shared roll once when two tabs finish the preview together', async 
 });
 
 it('recovers the original board by heads when a remote roll arrives first', async () => {
-  const game = from({ ...ur });
+  const game = urGame();
   const before = snapshot(game);
   const die = before.find((p) => p.id === 'die0')!;
   const heads = getHeads(game);
@@ -110,4 +101,36 @@ it('recovers the original board by heads when a remote roll arrives first', asyn
   const prior = snapshot(after, heads);
   expect(prior).toEqual(before);
   expect(pendingBoard(prior, moves, snapshot(after))).toBe('applied');
+});
+
+it('settles simultaneous drops in hash order and preserves a concurrent move over removal', () => {
+  const game = urGame();
+  const { key } = publicScriptPieces(game).get('white0')!;
+  const drop = (x: number | null) =>
+    change(clone(game), (d) => {
+      d.pieces[key].at = x === null ? null : [x, null, 0];
+    });
+  const a = drop(1),
+    b = drop(2),
+    removed = drop(null);
+  const expected = getHeads(a)[0] < getHeads(b)[0] ? 1 : 2;
+  const x = (g: typeof game) => publicScriptPieces(g).get('white0')?.x;
+  expect(x(merge(clone(a), clone(b)))).toBe(expected);
+  expect(x(merge(clone(b), clone(a)))).toBe(expected);
+  expect(x(merge(clone(removed), clone(a)))).toBe(1);
+});
+
+it('keeps the rotation ID of the accepted roll across concurrent rolls', () => {
+  const game = urGame();
+  const { key } = publicScriptPieces(game).get('die0')!;
+  const roll = (angle: number) =>
+    change(clone(game), (d) => {
+      d.pieces[key].rotation = [angle, 0, 0];
+    });
+  const a = roll(1);
+  const b = roll(2);
+  const die = (doc: typeof game) => snapshot(doc).find((p) => p.id === 'die0')!;
+  const accepted = die(getHeads(a)[0] < getHeads(b)[0] ? a : b);
+  expect(die(merge(clone(a), clone(b)))).toEqual(accepted);
+  expect(die(merge(clone(b), clone(a)))).toEqual(accepted);
 });

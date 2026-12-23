@@ -306,15 +306,19 @@ class DieGeometryTest(unittest.TestCase):
             source = json.loads((ROOT/'release.json').read_text())
             self.assertEqual(release['plugin'], {'entry': 'index.html'})
             self.assertEqual(release['game'], source['game'])
-            self.assertEqual(release['files'][:-1], source['files'])
-            self.assertEqual(release['files'][-1]['path'], 'index.html')
+            count = len(source['files'])
+            self.assertEqual(release['files'][:count], source['files'])
+            self.assertCountEqual(
+                [item['path'] for item in release['files'][count:]],
+                ['index.html', 'sdk/LICENSE', 'sdk/NOTICE.md'],
+            )
             self.assertNotIn(b'<!-- bundle -->', archive.read('index.html'))
-            for name in ('LICENSE', 'NOTICE.md'):
-                self.assertEqual(archive.read('sdk/' + name), (ROOT/'node_modules/@probability-nz/sdk'/name).read_bytes())
             self.assertEqual(archive.read('catalog.json'),(ROOT/'catalog.json').read_bytes())
             for item in release['files']:
                 data=archive.read(item['path'])
                 base = ROOT/'dist' if item['path'] == 'index.html' else ROOT
+                if item['path'].startswith('sdk/'):
+                    base = ROOT/'node_modules/@probability-nz'
                 self.assertEqual(data,(base/item['path']).read_bytes())
                 self.assertEqual(len(data),item['bytes'])
                 self.assertEqual(hashlib.sha256(data).hexdigest(),item['sha256'])

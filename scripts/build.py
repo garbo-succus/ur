@@ -33,7 +33,12 @@ output = root / 'dist' / 'mod.zip'
 output.parent.mkdir(exist_ok=True)
 subprocess.run(['node', 'scripts/plugin.mjs'], cwd=root, check=True)
 entry = 'index.html'
-html = (output.parent / entry).read_bytes()
+sdk = root / 'node_modules/@probability-nz/sdk'
+plugin_files = {
+    entry: ('text/html', (output.parent / entry).read_bytes()),
+    'sdk/LICENSE': ('text/plain', (sdk / 'LICENSE').read_bytes()),
+    'sdk/NOTICE.md': ('text/markdown', (sdk / 'NOTICE.md').read_bytes()),
+}
 manifest['plugin'] = {'entry': entry}
 package = json.loads((root / 'package.json').read_text())
 package.pop('devDependencies', None)
@@ -41,18 +46,18 @@ package.pop('scripts', None)
 package.pop('packageManager', None)
 paths = ['catalog.json'] + [item['path'] for item in manifest['files']]
 paths += [name for name in ['README.md', 'LICENSE.md'] if (root / name).is_file()]
-manifest['files'].append({
-    'path': entry,
-    'mediaType': 'text/html',
-    'bytes': len(html),
-    'sha256': hashlib.sha256(html).hexdigest(),
-})
+for path, (media_type, data) in plugin_files.items():
+    manifest['files'].append({
+        'path': path,
+        'mediaType': media_type,
+        'bytes': len(data),
+        'sha256': hashlib.sha256(data).hexdigest(),
+    })
 with zipfile.ZipFile(output, 'w', zipfile.ZIP_DEFLATED) as archive:
     archive.writestr('package.json', json.dumps(package, indent=2) + '\n')
     archive.writestr('release.json', json.dumps(manifest, indent=2) + '\n')
-    archive.writestr(entry, html)
-    for name in ('LICENSE', 'NOTICE.md'):
-        archive.write(root / 'node_modules/@probability-nz/sdk' / name, 'sdk/' + name)
+    for path, (_, data) in plugin_files.items():
+        archive.writestr(path, data)
     for name in sorted(set(paths)):
         archive.write(root / name, name)
 print(output)

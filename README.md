@@ -35,10 +35,8 @@ the ZIP to start a fresh table.
 
 The current Play setup is in `release.json`. Models use metre dimensions and every piece has an explicit `size`; resting heights and stacks are resolved by Play.
 
-Use Node 24.18, pnpm 12.29 and Python 3. Check out the
-[tested SDK revision](https://github.com/probability-nz/sdk/tree/47e451eb06d505d99d22ee5164839bcb41c065ff) alongside Ur as
-`../sdk`. Ur only needs the SDK source. You can skip installing dependencies
-in the SDK and build without a Probability checkout.
+Use Node 24.18, pnpm 12.29 and Python 3. The lockfile pins the Probability
+SDK to a GitHub revision. Ur builds without a separate SDK or Probability checkout.
 
 Run `pnpm install --frozen-lockfile` here, then `pnpm build` to package the game.
 `pnpm test` runs the plugin tests, rebuilds the ZIP and checks its contents.

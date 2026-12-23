@@ -21,7 +21,7 @@
     "vite": "8.4.4",
     "vitest": "5.1.2",
     "zustand": "5.1.0",
-    "@probability-nz/sdk": "link:../sdk",
+    "@probability-nz/sdk": "https://codeload.github.com/probability-nz/sdk/tar.gz/54cdcbaf4eff339cf15618bda901aaee80fec3be",
     "vite-plugin-wasm": "3.6.0",
     "@automerge/automerge": "3.6.0",
     "@automerge/automerge-repo": "3.0.0",

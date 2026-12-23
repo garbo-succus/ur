@@ -208,8 +208,8 @@ importers:
         specifier: 1.66.1
         version: 1.66.1
       '@probability-nz/sdk':
-        specifier: link:../sdk
-        version: link:../sdk
+        specifier: https://codeload.github.com/probability-nz/sdk/tar.gz/54cdcbaf4eff339cf15618bda901aaee80fec3be
+        version: https://codeload.github.com/probability-nz/sdk/tar.gz/54cdcbaf4eff339cf15618bda901aaee80fec3be
       '@types/react':
         specifier: 19.3.4
         version: 19.3.4
@@ -326,6 +326,10 @@ packages:
     resolution: {integrity: sha512-JDVkFvGJAOGyod8pCw6ts/Xz/IWaL0zo9VFLMRwZhrHocq2jEohmLJo1urZBTISHj2OGodaJX9y+O5Jpi85TgA==}
     engines: {node: '>=20'}
     hasBin: true
+
+  '@probability-nz/sdk@https://codeload.github.com/probability-nz/sdk/tar.gz/54cdcbaf4eff339cf15618bda901aaee80fec3be':
+    resolution: {gitHosted: true, integrity: sha512-OO1Sf0nN4PLCH3D2cCYR7145TKcJDDZHjxYPZZhLTHSe862bQSydjhwL0chiMaAdBBDGiU3CTpc3zFdRNiyHoQ==, tarball: https://codeload.github.com/probability-nz/sdk/tar.gz/54cdcbaf4eff339cf15618bda901aaee80fec3be}
+    version: 0.1.0
 
   '@rolldown/binding-android-arm-eabi@1.5.1':
     resolution: {integrity: sha512-ZGJ1GJMeVhFHiNbnHbct7YzanG2lBXfP1hiKVck278QOe2jQhPttXQ+euA1UbwrR9QgL057bMzJZVICpFnbXAQ==}
@@ -1025,6 +1029,8 @@ snapshots:
   '@playwright/test@1.66.1':
     dependencies:
       playwright: 1.66.1
+
+  '@probability-nz/sdk@https://codeload.github.com/probability-nz/sdk/tar.gz/54cdcbaf4eff339cf15618bda901aaee80fec3be': {}
 
   '@rolldown/binding-android-arm-eabi@1.5.1':
     optional: true

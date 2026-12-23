@@ -78,18 +78,23 @@ const commit = (next: GameState, moves?: Move[]) => ({
   moves,
 });
 
-function resetBoard(pieces: Piece[]) {
+function resetBoard(pieces: Piece[], card?: Piece) {
   const targets: Move[] = [];
   const parents = new Set<string>();
   for (const p of pieces) {
     const die = p.id.startsWith('die');
+    const parent = die && card ? card.id : null;
+    const index = Number(p.id.slice(3));
     const [x, z] = die
-      ? [(Number(p.id.slice(3)) - 1.5) * 0.05, -0.29]
+      ? [
+          (card?.x ?? 0) + (index % 2 ? 0.018 : -0.018),
+          (card?.z ?? -0.33) + (index >= 2 ? 0.017 : -0.017),
+        ]
       : home(p.id);
     if (
       Math.abs(p.x - x) < 1e-8 &&
       Math.abs(p.z - z) < 1e-8 &&
-      p.parent === null &&
+      p.parent === parent &&
       !p.locked &&
       p.rotation.every((n) => n === 0)
     )
@@ -99,7 +104,7 @@ function resetBoard(pieces: Piece[]) {
       id: p.id,
       x,
       z,
-      parent: null,
+      parent,
       rotation: [0, 0, 0],
       ...(p.locked ? { locked: false } : {}),
     });
@@ -161,7 +166,10 @@ export function practice(input: UrInput): Result<GameState> {
       return { text: 'Return missing pieces to reset.', buttons: [] };
     if (action !== 'set up' && action !== 'Reset')
       return show('Setting out the pieces…', 'set up');
-    return resetBoard([...allGems, ...dice]);
+    return resetBoard(
+      [...allGems, ...dice],
+      pieces.find((p) => p.id === 'card'),
+    );
   }
   const ready = complete && gems.every((p) => at(p, 0));
   const displaced = state ? gems.filter((p) => !at(p, state.track[p.id])) : [];

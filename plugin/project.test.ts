@@ -131,8 +131,8 @@ describe('Ur companion', () => {
     const board = pieces.map((p) => ({
       ...p,
       parent: null as string | null,
-      x: 0.37,
-      rotation: [1, 0, 0],
+      x: p.id === 'card' ? p.x : 0.37,
+      rotation: p.id === 'card' ? p.rotation : [1, 0, 0],
     }));
     expect(call(null, undefined, board).buttons).toContain('Reset');
     let result = call(null, 'Reset', board);
@@ -149,6 +149,7 @@ describe('Ur companion', () => {
     expect(batches).toBe(3);
     for (const p of pieces.filter((p) => p.id !== 'board')) {
       const restored = board.find((b) => b.id === p.id)!;
+      expect(restored.parent).toBe(p.parent);
       expect(restored.x).toBeCloseTo(p.x);
       expect(restored.z).toBeCloseTo(p.z);
       expect(restored.rotation).toEqual([0, 0, 0]);
@@ -649,9 +650,9 @@ it('waits for a misplaced piece before a bot passes on zero', () => {
 });
 
 it('resets a full stack from the top without dropping a support first', () => {
-  const board = [pieces.find((p) => p.id === 'board')!];
+  const board = pieces.filter((p) => ['card', 'board'].includes(p.id));
   for (const p of pieces) {
-    if (p.id !== 'board')
+    if (p.id !== 'board' && p.id !== 'card')
       board.push({ ...p, x: 0, z: 0, parent: board.at(-1)!.id });
   }
   let result = call(null, 'Reset', board);
@@ -659,7 +660,7 @@ it('resets a full stack from the top without dropping a support first', () => {
   while (result.moves && steps++ < board.length) {
     expect(result.moves).toHaveLength(1);
     const move = result.moves[0];
-    expect(move.parent).toBeNull();
+    expect(move.parent).toBe(move.id.startsWith('die') ? 'card' : null);
     expect(board.some((p) => p.parent === move.id)).toBe(false);
     Object.assign(
       board.find((p) => p.id === move.id)!,
